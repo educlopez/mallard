@@ -17,7 +17,7 @@ metadata:
 
 # ps-project-doc — lean AGENTS.md generator
 
-Writes the file an agent (Claude Code, Codex, Cursor, Copilot) reads on every task in this repo. It is read on **every** run, so every line costs context and attention. Evidence (ETH Zurich / LogicStar, arXiv 2602.11988): context files that restate what the repo already shows lower task success and raise cost by 20%+; LLM-generated overviews do not help agents find files. Only facts the agent cannot discover earn a line.
+Writes the file an agent (Claude Code, Codex, Grok Build, Copilot) reads on every task in this repo. It is read on **every** run, so every line costs context and attention. Evidence (ETH Zurich / LogicStar, arXiv 2602.11988): context files that restate what the repo already shows lower task success and raise cost by 20%+; LLM-generated overviews do not help agents find files. Only facts the agent cannot discover earn a line.
 
 ## Hard rules
 

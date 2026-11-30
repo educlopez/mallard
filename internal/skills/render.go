@@ -18,7 +18,7 @@ const GeneratedDir = ".generated"
 // AgentsFor returns the agent items to link for agentID.
 //
 // Claude Code (and the agents without an agents dir) get the source markdown
-// as-is. Codex, OpenCode and Cursor use a different file format or frontmatter,
+// as-is. Codex, OpenCode and Grok Build use a different file format or frontmatter,
 // so a rendered copy is written to <repoRoot>/.generated/<agentID>/agents/ and
 // the returned items point there. With write=false nothing touches disk and the
 // returned paths are where the files would be written (dry runs).
@@ -134,7 +134,7 @@ func renderOpenCode(fm map[string]string, body string) string {
 	return b.String()
 }
 
-// renderCursor emits a Cursor subagent. The model follows the parent session;
+// renderCursor emits a Grok Build subagent. The model follows the parent session;
 // an agent whose Claude tools allowlist has no edit tool becomes readonly.
 func renderCursor(fm map[string]string, body string) string {
 	var b strings.Builder
