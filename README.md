@@ -1,21 +1,21 @@
 # Mallard
 
 One CLI that installs and keeps in sync the same skills, slash commands and
-subagents across Claude Code, Codex, OpenCode and Cursor. Built for the
+subagents across Claude Code, Codex, OpenCode and Grok Build. Built for the
 day-to-day work of PrestaShop development teams.
 
-![mallard installing skills, commands and subagents into Claude Code, Codex, OpenCode and Cursor](assets/demo.gif)
+![mallard installing skills, commands and subagents into Claude Code, Codex, OpenCode and Grok Build](assets/demo.gif)
 
 **The problem:** every coding agent keeps its skills and commands in its own
 folder and format. Copying them by hand across agents and teammates' machines
 drifts within a week, and nobody knows which version anyone is running.
 
 - **One command, every agent.** `mallard update` detects Claude Code, Codex,
-  OpenCode, Cursor, Gemini CLI and Windsurf and installs into each.
+  OpenCode, Grok Build, Gemini CLI and Windsurf and installs into each.
 - **Symlinks, not copies.** Skills and commands link to one source, so an
   update reaches every agent at once.
 - **Subagents in each agent's format.** Claude subagents are rendered for
-  Codex (TOML), OpenCode and Cursor.
+  Codex (TOML), OpenCode and Grok Build.
 - **Safe updates.** Conflicting files are backed up before they are replaced;
   `mallard update --restore <ts>` brings them back.
 - **Health checks.** `mallard doctor` reports broken or missing links per agent.
@@ -92,13 +92,13 @@ hosts.
 | Claude Code | `~/.claude/skills` | `~/.claude/commands` | `~/.claude/agents` |
 | Codex | `~/.agents/skills` | `~/.codex/prompts` (`/prompts:<name>`) | `~/.codex/agents/*.toml` (rendered) |
 | OpenCode | `~/.config/opencode/skills` | `~/.config/opencode/commands` | `~/.config/opencode/agents` (rendered) |
-| Cursor | `~/.cursor/skills` | `~/.cursor/commands` | `~/.cursor/agents` (rendered) |
+| Grok Build | `~/.cursor/skills` | `~/.cursor/commands` | `~/.cursor/agents` (rendered) |
 | Gemini CLI | `~/.gemini/skills` | — | — |
 | Windsurf | `~/.codeium/windsurf/skills` | — | — |
 | Generic | `~/.agents/skills` | — | — |
 
 Everything is a symlink. Skills and commands link straight to the source.
-Sub-agents for Codex, OpenCode and Cursor need a different format or
+Sub-agents for Codex, OpenCode and Grok Build need a different format or
 frontmatter, so mallard renders them from `claude/agents/*.md` into
 `<source>/.generated/<agent>/agents/` on every install/update and links those.
 `--scope workspace` uses the project-level equivalents (`.agents/skills`,

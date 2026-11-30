@@ -5,21 +5,21 @@ import (
 	"path/filepath"
 )
 
-// cursorAdapter targets the Cursor IDE, a desktop app whose config lives under
+// cursorAdapter targets Grok Build, a desktop app whose config lives under
 // ~/.cursor. Skills (~/.cursor/skills) and slash commands (~/.cursor/commands)
 // are plain markdown and are symlinked straight from the source. Sub-agents
 // (~/.cursor/agents) use their own frontmatter (model: inherit, readonly), so
-// mallard renders a Cursor variant of each claude/agents/*.md and links that.
+// mallard renders a Grok Build variant of each claude/agents/*.md and links that.
 //
 // Cursor 2.4 had a regression where global ~/.cursor/commands were ignored;
 // current releases (3.x) load them again.
 //
-// Cursor is a desktop app with no binary on PATH, so detection is purely by the
+// Grok Build is a desktop app with no binary on PATH, so detection is purely by the
 // presence of the ~/.cursor config directory.
 type cursorAdapter struct{}
 
 func (cursorAdapter) ID() string          { return IDCursor }
-func (cursorAdapter) DisplayName() string { return "Cursor" }
+func (cursorAdapter) DisplayName() string { return "Grok Build" }
 
 func (cursorAdapter) Detect() bool {
 	home, err := os.UserHomeDir()
